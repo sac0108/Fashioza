@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Label Shia Singania — Luxury Commerce Suite Prototype</title>
+  <style>
+    :root {
+      --blush: #f6dbe3;
+      --rose: #e7b4c4;
+      --ivory: #fffaf5;
+      --beige: #f2e7da;
+      --charcoal: #2f2a2b;
+      --gold: #b89257;
+      --ink: #4b4345;
+      --ok: #2f9e74;
+      --warn: #b57a1d;
+      --bad: #b93f56;
+      --card: #ffffff;
+      --shadow: 0 10px 30px rgba(73, 40, 54, 0.10);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", sans-serif;
+      background: linear-gradient(145deg, var(--ivory), #fff, #fdf7f9);
+      color: var(--charcoal);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+      background: rgba(255, 250, 245, 0.92);
+      border-bottom: 1px solid #ecd8df;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 1.05rem;
+      letter-spacing: .8px;
+      font-weight: 700;
+      margin-right: auto;
+    }
+    .brand span { color: var(--gold); }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn, button, select, input, textarea {
+      font: inherit;
+    }
+
+    .nav-btn, .chip, .btn {
+      border: 1px solid #e8d2d9;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 13px;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .nav-btn:hover, .chip:hover, .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+    .active { background: linear-gradient(145deg, var(--blush), #f3e6ec); border-color: #dbb9c4; }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #fff, #fdf1f5 55%, #f8e8ed);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .hero h1 { margin: 0; font-size: clamp(1.35rem, 3vw, 2.4rem); }
+    .hero p { color: #675c60; }
+    .hero .hero-img {
+      border-radius: 18px;
+      min-height: 220px;
+      background: url('https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80') center/cover;
+      box-shadow: inset 0 0 0 1000px rgba(255,255,255,.14);
+    }
+
+    .grid { display: grid; gap: 14px; }
+    .grid.products { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    .grid.kpis { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+    .grid.two { grid-template-columns: 1fr 1fr; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #f0dde3;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px;
+    }
+    .card h3, .card h4 { margin: 0 0 10px 0; }
+    .muted { color: #7b6f74; font-size: .92rem; }
+    .small { font-size: .85rem; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .75rem;
+      border-radius: 999px;
+      padding: 4px 9px;
+      background: #f5eef2;
+      border: 1px solid #e4cdd6;
+    }
+    .badge.ok { color: var(--ok); border-color: #bde7d7; background: #edfaf5; }
+    .badge.warn { color: var(--warn); border-color: #f2deaf; background: #fff7e6; }
+    .badge.bad { color: var(--bad); border-color: #efc2cb; background: #fff0f3; }
+
+    .product-img {
+      height: 180px;
+      border-radius: 12px;
+      background: #f9edf1 center/cover;
+      margin-bottom: 10px;
+    }
+    .price { font-weight: 700; color: #6f4854; }
+
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .space { justify-content: space-between; }
+
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field, .filters select, .filters input, .field input, .field textarea, .field select {
+      width: 100%;
+      border: 1px solid #e7d3db;
+      border-radius: 11px;
+      padding: 8px 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .9rem;
+    }
+    th, td {
+      text-align: left;
+      border-bottom: 1px solid #f1e4e8;
+      padding: 8px 6px;
+      vertical-align: top;
+    }
+    tr:hover td { background: #fff9fb; }
+
+    .timeline {
+      border-left: 2px dashed #d8b4c2;
+      margin-left: 8px;
+      padding-left: 14px;
+    }
+    .timeline-item { margin: 8px 0; }
+
+    .modal {
+      position: fixed; inset: 0;
+      background: rgba(39, 24, 33, .45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+      padding: 16px;
+    }
+    .modal-content {
+      width: min(980px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      background: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .chart {
+      height: 220px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding: 12px 8px 4px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fff, #fff6f9);
+      border: 1px solid #f1dfe5;
+    }
+    .bar {
+      flex: 1;
+      background: linear-gradient(180deg, #e7b4c4, #c992a4);
+      border-radius: 10px 10px 0 0;
+      position: relative;
+      min-width: 12px;
+    }
+    .bar span {
+      position: absolute;
+      bottom: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: .75rem;
+      color: #715e66;
+    }
+
+    .line-chart {
+      width: 100%;
+      height: 250px;
+      border: 1px solid #f1dfe5;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid.two, .grid.three { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Label <span>Shia Singania</span> • Commerce Atelier</div>
+    <div class="row small">
+      <span class="badge">Role</span>
+      <button class="nav-btn active" data-role="customer">Customer</button>
+      <button class="nav-btn" data-role="admin">Admin</button>
+    </div>
+    <nav class="nav" id="mainNav"></nav>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <div class="modal" id="modal">
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+
+  <script>
+    const state = {
+      role: 'customer',
+      view: 'shop',
+      cart: [],
+      wishlist: [2, 8],
+      currentCustomerId: 1,
+      productFilters: {},
+      orderFilterStatus: 'all',
+      forecast: { discount: 10, stockBoost: 12, promo: 35, festive: 18 }
+    };
+
+    const products = [
+      {id:1,name:'Ivory Bloom Dress',category:'dresses',price:3499,cost:1650,sku:'LSS-DR-101',sizes:['XS','S','M','L'],colors:['Ivory','Rose'],fabric:'Chiffon',occasion:'Occasion Wear',style:'Modern Ethnic',availability:'in-stock',stock:18,reorder:8,status:'active',featured:true,bestseller:true,rating:4.7,season:'Spring',image:'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=80'},
+      {id:2,name:'Rose Meadow Kurti',category:'kurtis',price:2299,cost:980,sku:'LSS-KU-204',sizes:['S','M','L','XL'],colors:['Rose','Beige'],fabric:'Cotton Silk',occasion:'Casual Wear',style:'Classic',availability:'in-stock',stock:34,reorder:15,status:'active',featured:true,bestseller:false,rating:4.5,season:'All Season',image:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80'},
+      {id:3,name:'Champagne Co-ord Set',category:'co-ord sets',price:4199,cost:2050,sku:'LSS-CO-310',sizes:['S','M','L'],colors:['Champagne','Charcoal'],fabric:'Satin Blend',occasion:'Occasion Wear',style:'Contemporary',availability:'low-stock',stock:6,reorder:10,status:'active',featured:false,bestseller:true,rating:4.8,season:'Festive',image:'https://images.unsplash.com/photo-1464863979621-258859e62245?auto=format&fit=crop&w=800&q=80'},
+      {id:4,name:'Gold Thread Festive Suit',category:'ethnic wear',price:5599,cost:2750,sku:'LSS-EW-411',sizes:['M','L','XL'],colors:['Gold','Maroon'],fabric:'Banarasi Silk',occasion:'Festive Wear',style:'Regal',availability:'in-stock',stock:12,reorder:6,status:'active',featured:true,bestseller:true,rating:4.9,season:'Festive',image:'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=800&q=80'},
+      {id:5,name:'Soft Beige Everyday Top',category:'tops',price:1499,cost:620,sku:'LSS-TP-118',sizes:['XS','S','M','L'],colors:['Beige','Ivory'],fabric:'Modal',occasion:'Casual Wear',style:'Minimal',availability:'in-stock',stock:48,reorder:20,status:'active',featured:false,bestseller:false,rating:4.2,season:'Summer',image:'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80'},
+      {id:6,name:'Charcoal Evening Drape',category:'dresses',price:4699,cost:2100,sku:'LSS-DR-126',sizes:['S','M','L'],colors:['Charcoal','Black'],fabric:'Georgette',occasion:'Occasion Wear',style:'Evening',availability:'in-stock',stock:14,reorder:7,status:'active',featured:false,bestseller:false,rating:4.4,season:'Winter',image:'https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=800&q=80'},
+      {id:7,name:'Floral Daylight Kurti',category:'kurtis',price:1999,cost:870,sku:'LSS-KU-211',sizes:['S','M','L','XL'],colors:['Peach','Ivory'],fabric:'Rayon',occasion:'Casual Wear',style:'Boho',availability:'in-stock',stock:27,reorder:12,status:'active',featured:false,bestseller:false,rating:4.3,season:'Summer',image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80'},
+      {id:8,name:'Rose Gold Party Co-ord',category:'co-ord sets',price:4399,cost:2120,sku:'LSS-CO-324',sizes:['XS','S','M'],colors:['Rose Gold'],fabric:'Lurex Blend',occasion:'Party',style:'Statement',availability:'low-stock',stock:4,reorder:8,status:'active',featured:true,bestseller:true,rating:4.8,season:'Festive',image:'https://images.unsplash.com/photo-1464863979621-258859e62245?auto=format&fit=crop&w=800&q=80'},
+      {id:9,name:'Ivory Embroidered Festive Set',category:'festive wear',price:6299,cost:3050,sku:'LSS-FW-502',sizes:['M','L'],colors:['Ivory','Gold'],fabric:'Organza',occasion:'Festive Wear',style:'Designer',availability:'in-stock',stock:9,reorder:5,status:'active',featured:true,bestseller:true,rating:4.9,season:'Festive',image:'https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=800&q=80'},
+      {id:10,name:'Weekend Linen Top',category:'tops',price:1699,cost:740,sku:'LSS-TP-129',sizes:['S','M','L'],colors:['White','Blue'],fabric:'Linen',occasion:'Casual Wear',style:'Relaxed',availability:'in-stock',stock:31,reorder:14,status:'active',featured:false,bestseller:false,rating:4.1,season:'Summer',image:'https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=800&q=80'},
+      {id:11,name:'Sunset Casual Dress',category:'casual wear',price:2799,cost:1220,sku:'LSS-CW-612',sizes:['XS','S','M','L'],colors:['Coral'],fabric:'Cotton',occasion:'Casual Wear',style:'Day Dress',availability:'in-stock',stock:22,reorder:9,status:'active',featured:false,bestseller:false,rating:4.4,season:'Spring',image:'https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?auto=format&fit=crop&w=800&q=80'},
+      {id:12,name:'Noor Occasion Saree Set',category:'occasion wear',price:6999,cost:3400,sku:'LSS-OW-710',sizes:['Free'],colors:['Wine','Gold'],fabric:'Silk',occasion:'Wedding',style:'Luxury',availability:'in-stock',stock:7,reorder:4,status:'draft',featured:false,bestseller:false,rating:4.6,season:'Wedding',image:'https://images.unsplash.com/photo-1566479179817-c0b5b4b8b7ce?auto=format&fit=crop&w=800&q=80'},
+      {id:13,name:'Petal Power Top',category:'tops',price:1899,cost:760,sku:'LSS-TP-137',sizes:['XS','S','M'],colors:['Pink','Ivory'],fabric:'Crepe',occasion:'Brunch',style:'Romantic',availability:'in-stock',stock:19,reorder:8,status:'active',featured:true,bestseller:false,rating:4.5,season:'Spring',image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80'},
+      {id:14,name:'Meher Ethnic Suit',category:'ethnic wear',price:4899,cost:2280,sku:'LSS-EW-444',sizes:['S','M','L','XL'],colors:['Mint','Rose'],fabric:'Chanderi',occasion:'Family Function',style:'Graceful',availability:'in-stock',stock:16,reorder:7,status:'active',featured:true,bestseller:false,rating:4.7,season:'Festive',image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80'}
+    ];
+
+    const customers = [
+      {id:1,name:'Aanya Mehra',segment:'high-value',ltv:48200,avgSpend:4820,frequency:9,favorite:'dresses',sizes:'S/M',colors:'Rose, Ivory',returns:1,notes:'Prefers premium festive edits. WhatsApp updates enabled.',journey:['Discovered via Instagram ad','First purchase: Ivory Bloom Dress','Joined loyalty program','Repeat festive shopper']},
+      {id:2,name:'Ira Kapoor',segment:'loyal',ltv:35900,avgSpend:3590,frequency:8,favorite:'kurtis',sizes:'M',colors:'Beige, Peach',returns:0,notes:'Responds well to pre-launch access',journey:['Organic website visit','Purchased kurti bundle','Referred 2 friends']},
+      {id:3,name:'Naina Shah',segment:'new',ltv:8200,avgSpend:4100,frequency:2,favorite:'co-ord sets',sizes:'S',colors:'Rose Gold',returns:1,notes:'Potential bridal capsule customer',journey:['Storefront walk-in','Bought party co-ord','Requested exchange size M']},
+      {id:4,name:'Rhea Batra',segment:'discount-sensitive',ltv:12100,avgSpend:1730,frequency:7,favorite:'tops',sizes:'M/L',colors:'Ivory',returns:2,notes:'Converts during sale campaigns',journey:['Email signup','Bought discounted tops repeatedly']},
+      {id:5,name:'Sana Khan',segment:'at-risk',ltv:15600,avgSpend:3120,frequency:5,favorite:'ethnic wear',sizes:'L',colors:'Gold',returns:1,notes:'No purchase in last 90 days',journey:['Festival campaign click','Bought festive suit','No activity since Jan']},
+      {id:6,name:'Misha Roy',segment:'loyal',ltv:28700,avgSpend:3188,frequency:9,favorite:'casual wear',sizes:'S',colors:'Coral',returns:0,notes:'Great review writer',journey:['Influencer reel','Multiple casual dresses orders']},
+      {id:7,name:'Tara Gill',segment:'high-value',ltv:53100,avgSpend:6637,frequency:8,favorite:'occasion wear',sizes:'M',colors:'Wine, Gold',returns:0,notes:'VIP stylist appointment customer',journey:['Concierge inquiry','Luxury wedding purchases']},
+      {id:8,name:'Pihu Jain',segment:'new',ltv:5600,avgSpend:2800,frequency:2,favorite:'tops',sizes:'XS',colors:'Pink',returns:0,notes:'Exploring workwear collection',journey:['Pinterest referral','First order delivered']},
+      {id:9,name:'Zara Sheikh',segment:'at-risk',ltv:13400,avgSpend:2680,frequency:5,favorite:'kurtis',sizes:'XL',colors:'Peach',returns:2,notes:'Complained about delayed delivery',journey:['Marketplace entry','Mixed experience; needs retention']},
+      {id:10,name:'Kriti Rao',segment:'loyal',ltv:24600,avgSpend:3075,frequency:8,favorite:'dresses',sizes:'S',colors:'Charcoal',returns:1,notes:'Prefers COD payment',journey:['Search ad click','Purchased evening edits repeatedly']}
+    ];
+
+    const orders = [
+      {id:'LSS1001',customerId:1,date:'2026-04-21',items:[1,4],total:9098,status:'shipped',payment:'Paid',channel:'Website',refund:0,returnReason:''},
+      {id:'LSS1002',customerId:2,date:'2026-04-19',items:[2],total:2299,status:'delivered',payment:'Paid',channel:'Instagram',refund:0,returnReason:''},
+      {id:'LSS1003',customerId:3,date:'2026-04-18',items:[8],total:4399,status:'returned',payment:'Refunded',channel:'Website',refund:4399,returnReason:'Size mismatch'},
+      {id:'LSS1004',customerId:4,date:'2026-04-17',items:[5,10],total:3198,status:'delivered',payment:'Paid',channel:'Website',refund:0,returnReason:''},
+      {id:'LSS1005',customerId:5,date:'2026-04-16',items:[14],total:4899,status:'packed',payment:'Paid',channel:'Store',refund:0,returnReason:''},
+      {id:'LSS1006',customerId:6,date:'2026-04-15',items:[11],total:2799,status:'delivered',payment:'Paid',channel:'Website',refund:0,returnReason:''},
+      {id:'LSS1007',customerId:7,date:'2026-04-15',items:[12],total:6999,status:'placed',payment:'Pending',channel:'Stylist',refund:0,returnReason:''},
+      {id:'LSS1008',customerId:8,date:'2026-04-14',items:[13],total:1899,status:'delivered',payment:'Paid',channel:'Website',refund:0,returnReason:''},
+      {id:'LSS1009',customerId:9,date:'2026-04-12',items:[7],total:1999,status:'refunded',payment:'Refunded',channel:'Marketplace',refund:1999,returnReason:'Fabric expectation mismatch'},
+      {id:'LSS1010',customerId:10,date:'2026-04-12',items:[6],total:4699,status:'delivered',payment:'Paid',channel:'Website',refund:0,returnReason:''},
+      {id:'LSS1011',customerId:1,date:'2026-04-10',items:[9],total:6299,status:'delivered',payment:'Paid',channel:'Instagram',refund:0,returnReason:''},
+      {id:'LSS1012',customerId:2,date:'2026-04-08',items:[2,7],total:4298,status:'delivered',payment:'Paid',channel:'Website',refund:0,returnReason:''},
+      {id:'LSS1013',customerId:3,date:'2026-04-06',items:[3],total:4199,status:'shipped',payment:'Paid',channel:'Website',refund:0,returnReason:''},
+      {id:'LSS1014',customerId:4,date:'2026-04-04',items:[5],total:1499,status:'delivered',payment:'Paid',channel:'Marketplace',refund:0,returnReason:''},
+      {id:'LSS1015',customerId:5,date:'2026-04-03',items:[4],total:5599,status:'delivered',payment:'Paid',channel:'Store',refund:0,returnReason:''},
+      {id:'LSS1016',customerId:6,date:'2026-04-01',items:[11,10],total:4498,status:'delivered',payment:'Paid',channel:'Website',refund:0,returnReason:''},
+      {id:'LSS1017',customerId:7,date:'2026-03-29',items:[4,9],total:11898,status:'delivered',payment:'Paid',channel:'Stylist',refund:0,returnReason:''},
+      {id:'LSS1018',customerId:10,date:'2026-03-25',items:[1],total:3499,status:'delivered',payment:'Paid',channel:'Website',refund:0,returnReason:''}
+    ];
+
+    const monthSales = [120, 134, 148, 141, 162, 178, 190, 202, 196, 214, 226, 244];
+    const revenueByCategory = { Dresses: 18.2, Kurtis: 12.5, 'Co-ord Sets': 14.8, Tops: 9.3, 'Ethnic Wear': 21.4, 'Festive Wear': 23.8 };
+
+    const navByRole = {
+      customer: [
+        ['shop', 'Shop'], ['my-account', 'My Account'], ['orders', 'Orders'], ['wishlist', 'Wishlist']
+      ],
+      admin: [
+        ['admin-dashboard', 'Admin Dashboard'], ['inventory', 'Inventory'], ['finance', 'Finance'], ['analytics', 'Analytics'], ['forecasting', 'Forecasting']
+      ]
+    };
+
+    const el = (sel) => document.querySelector(sel);
+    const els = (sel) => [...document.querySelectorAll(sel)];
+    const formatINR = (n) => `₹${n.toLocaleString('en-IN')}`;
+
+    function renderNav() {
+      const nav = el('#mainNav');
+      nav.innerHTML = navByRole[state.role].map(([k, label]) => `<button class="nav-btn ${state.view===k?'active':''}" data-view="${k}">${label}</button>`).join('');
+      els('[data-view]').forEach(btn => btn.onclick = () => { state.view = btn.dataset.view; renderApp(); });
+      els('[data-role]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.role === state.role);
+        btn.onclick = () => {
+          state.role = btn.dataset.role;
+          state.view = navByRole[state.role][0][0];
+          renderNav(); renderApp();
+        };
+      });
+    }
+
+    function linePath(values, width, height, pad = 22) {
+      const max = Math.max(...values) * 1.12;
+      return values.map((v, i) => {
+        const x = pad + i * ((width - pad * 2) / (values.length - 1));
+        const y = height - pad - ((v / max) * (height - pad * 2));
+        return `${i===0?'M':'L'}${x},${y}`;
+      }).join(' ');
+    }
+
+    function chartBars(labels, values) {
+      const max = Math.max(...values);
+      return `<div class="chart">${values.map((v,i)=>`<div class="bar" style="height:${(v/max)*100}%"><span>${labels[i]}</span></div>`).join('')}</div>`;
+    }
+
+    function productCard(p) {
+      return `<article class="card">
+        <div class="product-img" style="background-image:url('${p.image}')"></div>
+        <div class="row space"><h4>${p.name}</h4>${p.bestseller?'<span class="badge ok">Best Seller</span>':''}</div>
+        <div class="muted small">${p.category} • ${p.fabric}</div>
+        <div class="row space" style="margin-top:10px;">
+          <span class="price">${formatINR(p.price)}</span>
+          <div class="row">
+            <button class="btn" onclick="openProduct(${p.id})">View</button>
+            <button class="btn" onclick="toggleWishlist(${p.id})">♡</button>
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function filteredProducts() {
+      return products.filter(p => {
+        const f = state.productFilters;
+        if (f.search && !p.name.toLowerCase().includes(f.search.toLowerCase())) return false;
+        if (f.category && f.category !== 'all' && p.category !== f.category) return false;
+        if (f.size && f.size !== 'all' && !p.sizes.includes(f.size)) return false;
+        if (f.color && f.color !== 'all' && !p.colors.includes(f.color)) return false;
+        if (f.occasion && f.occasion !== 'all' && p.occasion !== f.occasion) return false;
+        if (f.fabric && f.fabric !== 'all' && p.fabric !== f.fabric) return false;
+        if (f.availability && f.availability !== 'all' && p.availability !== f.availability) return false;
+        if (f.maxPrice && Number(f.maxPrice) && p.price > Number(f.maxPrice)) return false;
+        return true;
+      });
+    }
+
+    function customerDashboardCards() {
+      const custOrders = orders.filter(o => o.customerId === state.currentCustomerId);
+      const totalSpent = custOrders.reduce((a,b)=>a+b.total-b.refund,0);
+      const active = custOrders.find(o => ['placed','packed','shipped'].includes(o.status));
+      return `
+      <div class="grid kpis">
+        <div class="card"><h4>My Orders</h4><div class="price">${custOrders.length}</div></div>
+        <div class="card"><h4>Total Spent</h4><div class="price">${formatINR(totalSpent)}</div></div>
+        <div class="card"><h4>Favorite Category</h4><div class="price">Dresses</div></div>
+        <div class="card"><h4>Last Purchase</h4><div class="price">${custOrders[0]?.date||'—'}</div></div>
+        <div class="card"><h4>Wishlist Count</h4><div class="price">${state.wishlist.length}</div></div>
+        <div class="card"><h4>Active Order</h4><div class="price small">${active?`${active.id} • ${active.status}`:'None'}</div></div>
+        <div class="card"><h4>My Loyalty Points</h4><div class="price">3,480</div></div>
+        <div class="card"><h4>Returns & Exchanges</h4><div class="price">1</div></div>
+      </div>`;
+    }
+
+    function renderShop() {
+      const featured = products.filter(p=>p.featured).slice(0,4);
+      const newArrivals = products.slice(8,14);
+      const list = filteredProducts();
+      const categories = [...new Set(products.map(p=>p.category))];
+      const sizes = [...new Set(products.flatMap(p=>p.sizes))];
+      const colors = [...new Set(products.flatMap(p=>p.colors))];
+      const fabrics = [...new Set(products.map(p=>p.fabric))];
+      const occasions = [...new Set(products.map(p=>p.occasion))];
+
+      el('#app').innerHTML = `
+        <section class="hero">
+          <div>
+            <span class="badge">Spring-Summer Atelier 2026</span>
+            <h1>Luxury silhouettes crafted for modern femininity.</h1>
+            <p>Discover curated edits from Label Shia Singania — occasion wear, festive elegance, and effortless daily chic with personalized recommendations.</p>
+            <div class="row">
+              <button class="btn" onclick="state.view='shop';renderApp()">Shop New Arrivals</button>
+              <button class="btn" onclick="state.view='wishlist';renderNav();renderApp()">View Wishlist</button>
+            </div>
+          </div>
+          <div class="hero-img"></div>
+        </section>
+
+        ${customerDashboardCards()}
+
+        <section class="card">
+          <h3>Filters & Product Discovery</h3>
+          <div class="filters">
+            <input placeholder="Search styles..." data-filter="search" />
+            <select data-filter="category"><option value="all">Category</option>${categories.map(c=>`<option>${c}</option>`).join('')}</select>
+            <select data-filter="size"><option value="all">Size</option>${sizes.map(s=>`<option>${s}</option>`).join('')}</select>
+            <select data-filter="color"><option value="all">Color</option>${colors.map(c=>`<option>${c}</option>`).join('')}</select>
+            <input data-filter="maxPrice" type="number" placeholder="Max price" />
+            <select data-filter="occasion"><option value="all">Occasion</option>${occasions.map(o=>`<option>${o}</option>`).join('')}</select>
+            <select data-filter="fabric"><option value="all">Fabric</option>${fabrics.map(f=>`<option>${f}</option>`).join('')}</select>
+            <select data-filter="availability"><option value="all">Availability</option><option>in-stock</option><option>low-stock</option></select>
+          </div>
+          <div class="row space"><h4>Product Listing (${list.length})</h4><button class="btn" onclick="renderCart()">Cart (${state.cart.length})</button></div>
+          <div class="grid products">${list.map(productCard).join('')}</div>
+        </section>
+
+        <section class="grid two">
+          <div class="card"><h3>Featured Collections</h3><div class="grid products">${featured.map(productCard).join('')}</div></div>
+          <div class="card"><h3>New Arrivals</h3><div class="grid products">${newArrivals.map(productCard).join('')}</div></div>
+        </section>`;
+
+      els('[data-filter]').forEach(input => {
+        input.value = state.productFilters[input.dataset.filter] || '';
+        input.oninput = () => { state.productFilters[input.dataset.filter] = input.value; renderShop(); };
+      });
+    }
+
+    function openProduct(id) {
+      const p = products.find(x=>x.id===id);
+      const related = products.filter(x=>x.category===p.category && x.id!==p.id).slice(0,3);
+      el('#modalContent').innerHTML = `
+      <div class="grid two">
+        <div>
+          <img src="${p.image}" style="width:100%;height:280px;object-fit:cover;border-radius:14px" />
+          <div class="row" style="margin-top:8px;">
+            <img src="${p.image}" style="width:70px;height:70px;border-radius:10px;object-fit:cover" />
+            <img src="${p.image}" style="width:70px;height:70px;border-radius:10px;object-fit:cover;filter:saturate(1.2)" />
+            <img src="${p.image}" style="width:70px;height:70px;border-radius:10px;object-fit:cover;filter:brightness(1.08)" />
+          </div>
+        </div>
+        <div>
+          <h2>${p.name}</h2>
+          <div class="price">${formatINR(p.price)}</div>
+          <p class="muted">${p.style} • ${p.occasion} • ${p.fabric}</p>
+          <div class="row">${p.sizes.map(s=>`<span class='chip'>${s}</span>`).join('')}</div>
+          <div class="row" style="margin-top:8px;">${p.colors.map(c=>`<span class='chip'>${c}</span>`).join('')}</div>
+          <p><b>Style Notes:</b> Signature drape and couture-inspired tailoring for Label Shia Singania's elevated wardrobe.</p>
+          <p><b>Care:</b> Gentle dry clean only. Steam press on reverse.</p>
+          <p><b>Delivery:</b> 3-6 business days | Express in metro cities.</p>
+          <p><b>Ratings:</b> ⭐ ${p.rating} (128 reviews)</p>
+          <div class="row">
+            <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+            <button class="btn" onclick="buyNow(${p.id})">Buy Now</button>
+            <button class="btn" onclick="toggleWishlist(${p.id})">Wishlist</button>
+            <button class="btn" onclick="closeModal()">Close</button>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <h4>Related Products</h4>
+        <div class="grid products">${related.map(productCard).join('')}</div>
+      </div>`;
+      el('#modal').style.display='flex';
+    }
+
+    function renderCart() {
+      const cartItems = state.cart.map(id=>products.find(p=>p.id===id)).filter(Boolean);
+      const total = cartItems.reduce((a,b)=>a+b.price,0);
+      el('#modalContent').innerHTML = `
+      <h2>Cart & Checkout</h2>
+      <div class="grid two">
+        <div class="card">
+          <h4>Items in Cart (${cartItems.length})</h4>
+          ${cartItems.length?cartItems.map(p=>`<div class='row space'><span>${p.name}</span><span>${formatINR(p.price)}</span></div>`).join(''):'<p class="muted">Your cart is empty.</p>'}
+        </div>
+        <div class="card">
+          <h4>Checkout Flow</h4>
+          <p class="muted">Address → Shipping → Payment → Confirmation</p>
+          <div class="field"><input placeholder="Shipping Address" /></div>
+          <div class="field"><select><option>Payment Method</option><option>UPI</option><option>Card</option><option>COD</option></select></div>
+          <p><b>Total:</b> ${formatINR(total)}</p>
+          <button class="btn" onclick="confirmOrder(${total})">Place Order</button>
+          <button class="btn" onclick="closeModal()">Continue Shopping</button>
+        </div>
+      </div>`;
+      el('#modal').style.display='flex';
+    }
+
+    function renderMyAccount() {
+      const c = customers.find(c=>c.id===state.currentCustomerId);
+      const custOrders = orders.filter(o=>o.customerId===c.id);
+      el('#app').innerHTML = `
+        ${customerDashboardCards()}
+        <section class="grid two">
+          <div class="card">
+            <h3>My Profile</h3>
+            <p><b>${c.name}</b> • Segment: ${c.segment}</p>
+            <p><b>Saved Measurements:</b> Bust 34, Waist 28, Hip 36, Height 5'5"</p>
+            <p><b>Size Profile:</b> ${c.sizes}</p>
+            <p><b>Style Preferences:</b> ${c.favorite}, ${c.colors}</p>
+            <p><b>Loyalty:</b> Platinum Muse • 3,480 points</p>
+            <h4>Customer Journey Timeline</h4>
+            <div class="timeline">${c.journey.map(j=>`<div class='timeline-item'>${j}</div>`).join('')}</div>
+          </div>
+          <div class="card">
+            <h3>Purchase History</h3>
+            <table><thead><tr><th>Order</th><th>Date</th><th>Total</th><th>Action</th></tr></thead><tbody>
+              ${custOrders.map(o=>`<tr><td>${o.id}</td><td>${o.date}</td><td>${formatINR(o.total)}</td><td><button class='btn' onclick="reorder('${o.id}')">Reorder</button></td></tr>`).join('')}
+            </tbody></table>
+            <h4 style="margin-top:12px;">Recommended For You</h4>
+            <div class="grid products">${products.filter(p=>p.category===c.favorite).slice(0,3).map(productCard).join('')}</div>
+          </div>
+        </section>`;
+    }
+
+    function renderOrders() {
+      const myOrders = orders.filter(o=>o.customerId===state.currentCustomerId);
+      el('#app').innerHTML = `
+        <section class="card"><h3>Order Tracking & Returns</h3>
+          <div class="filters"><select id="myOrderStatus"><option value="all">All Status</option><option>placed</option><option>packed</option><option>shipped</option><option>delivered</option><option>returned</option><option>refunded</option></select></div>
+          <table><thead><tr><th>Order</th><th>Status</th><th>Total</th><th>Tracking</th><th>Returns/Exchange</th></tr></thead><tbody id="myOrdersBody"></tbody></table>
+        </section>`;
+      const body = el('#myOrdersBody');
+      function draw() {
+        const st = el('#myOrderStatus').value;
+        body.innerHTML = myOrders.filter(o=>st==='all'||o.status===st).map(o=>`<tr>
+          <td>${o.id}<br><span class='muted small'>${o.date}</span></td>
+          <td><span class='badge ${['returned','refunded'].includes(o.status)?'bad':o.status==='shipped'?'warn':'ok'}'>${o.status}</span></td>
+          <td>${formatINR(o.total)}</td>
+          <td><button class='btn' onclick="openOrder('${o.id}')">View Timeline</button></td>
+          <td>${o.returnReason || 'No return'}</td>
+        </tr>`).join('');
+      }
+      el('#myOrderStatus').onchange = draw; draw();
+    }
+
+    function renderWishlist() {
+      const items = products.filter(p=>state.wishlist.includes(p.id));
+      el('#app').innerHTML = `<section class="card"><h3>Wishlist</h3><div class="grid products">${items.map(productCard).join('')}</div></section>`;
+    }
+
+    function adminKpiCards() {
+      const revenue = orders.reduce((a,b)=>a+b.total-b.refund,0);
+      const month = orders.filter(o=>o.date.startsWith('2026-04')).reduce((a,b)=>a+b.total-b.refund,0);
+      const units = orders.reduce((a,b)=>a+b.items.length,0);
+      const pending = orders.filter(o=>['placed','packed','shipped'].includes(o.status)).length;
+      const low = products.filter(p=>p.stock<=p.reorder).length;
+      const refunds = orders.reduce((a,b)=>a+b.refund,0);
+      return `<div class='grid kpis'>
+        <div class='card'><h4>Revenue Today</h4><div class='price'>${formatINR(64200)}</div></div>
+        <div class='card'><h4>Revenue This Month</h4><div class='price'>${formatINR(month)}</div></div>
+        <div class='card'><h4>Total Revenue</h4><div class='price'>${formatINR(revenue)}</div></div>
+        <div class='card'><h4>Orders Pending</h4><div class='price'>${pending}</div></div>
+        <div class='card'><h4>Units Sold</h4><div class='price'>${units}</div></div>
+        <div class='card'><h4>Low Stock Items</h4><div class='price'>${low}</div></div>
+        <div class='card'><h4>Returning Customers</h4><div class='price'>64%</div></div>
+        <div class='card'><h4>Refunds</h4><div class='price'>${formatINR(refunds)}</div></div>
+        <div class='card'><h4>Forecasted Demand</h4><div class='price'>+22%</div></div>
+      </div>`;
+    }
+
+    function renderAdminDashboard() {
+      const catLabels = Object.keys(revenueByCategory), catValues = Object.values(revenueByCategory);
+      el('#app').innerHTML = `
+      ${adminKpiCards()}
+      <section class="grid two">
+        <div class="card">
+          <h3>Executive Overview</h3>
+          <p class="muted">AOV ₹3,980 • Gross Margin 58% • Conversion 3.9% • Repeat 64% • Return Rate 6.8% • Stockout 3.2%</p>
+          <svg class="line-chart" viewBox="0 0 640 250">
+            <path d="${linePath(monthSales,640,250)}" fill="none" stroke="#c4899b" stroke-width="4" />
+            <path d="${linePath(monthSales.map(v=>v*0.87),640,250)}" fill="none" stroke="#e2c3ce" stroke-width="2" stroke-dasharray="6 4" />
+          </svg>
+          <div class="row small"><span class="badge">Revenue by channel: Website 56% • Instagram 18% • Store 14% • Stylist 8% • Marketplace 4%</span></div>
+        </div>
+        <div class="card">
+          <h3>Sales by Category</h3>
+          ${chartBars(catLabels, catValues)}
+          <div class='row' style='margin-top:30px'>
+            <span class='badge ok'>Best-selling category: Festive Wear</span>
+            <span class='badge warn'>Top SKU: LSS-EW-411</span>
+            <span class='badge bad'>Pending refunds: 2</span>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <h3>Product Management</h3>
+        <div class='row'><button class='btn' onclick='openAddProduct()'>Add Product</button>
+          <button class='btn' onclick='bulkFeature()'>Bulk Mark Featured</button>
+          <button class='btn' onclick='bulkDeactivate()'>Bulk Set Draft</button></div>
+        <table><thead><tr><th>Name</th><th>SKU</th><th>Price/Cost</th><th>Margin</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+          ${products.map(p=>`<tr>
+            <td>${p.name}<br><span class='muted small'>${p.category} • ${p.season}</span></td>
+            <td>${p.sku}</td>
+            <td>${formatINR(p.price)} / ${formatINR(p.cost)}</td>
+            <td>${Math.round(((p.price-p.cost)/p.price)*100)}%</td>
+            <td><input style='width:75px' type='number' value='${p.stock}' onchange='updateStock(${p.id}, this.value)' /></td>
+            <td><select onchange="updateProductStatus(${p.id}, this.value)">${['active','draft','out of stock','discontinued'].map(s=>`<option ${s===p.status?'selected':''}>${s}</option>`).join('')}</select></td>
+            <td><button class='btn' onclick='toggleFeatured(${p.id})'>${p.featured?'Unfeature':'Feature'}</button> <button class='btn' onclick='deleteProduct(${p.id})'>Delete</button></td>
+          </tr>`).join('')}
+        </tbody></table>
+      </section>`;
+    }
+
+    function renderInventory() {
+      el('#app').innerHTML = `
+      <section class="card">
+        <h3>Inventory Management</h3>
+        <p class='muted'>Variant-level stock • aging • turnover • dead stock • reorder suggestions • stock movement history.</p>
+        <table><thead><tr><th>SKU</th><th>Product</th><th>Size/Color</th><th>Qty</th><th>Reorder</th><th>Aging (days)</th><th>Turnover</th><th>Status</th></tr></thead><tbody>
+          ${products.map(p=>`<tr>
+            <td>${p.sku}<br><span class='small muted'>Barcode: ||| ${p.id} ${p.sku.slice(-3)}</span></td>
+            <td>${p.name}</td>
+            <td>${p.sizes.join('/')} • ${p.colors.join('/')}</td>
+            <td><input type='number' value='${p.stock}' style='width:74px' onchange='updateStock(${p.id},this.value)' /></td>
+            <td>${p.reorder}</td>
+            <td>${Math.round(20 + Math.random()*160)}</td>
+            <td>${(2 + Math.random()*8).toFixed(1)}x</td>
+            <td>${p.stock<=p.reorder?'<span class="badge bad">Low stock</span>':'<span class="badge ok">Healthy</span>'}</td>
+          </tr>`).join('')}
+        </tbody></table>
+      </section>`;
+    }
+
+    function renderFinance() {
+      const monthlyRev = [4.6, 5.0, 5.4, 5.3, 5.9, 6.2, 6.8, 7.1, 7.0, 7.5, 7.9, 8.4];
+      const exp = [2.1, 2.3, 2.4, 2.35, 2.5, 2.62, 2.9, 3.0, 3.1, 3.2, 3.4, 3.55];
+      el('#app').innerHTML = `
+      <section class='grid two'>
+        <div class='card'>
+          <h3>Financials</h3>
+          <p class='muted'>MTD Revenue ₹4,26,000 • YTD Revenue ₹73,20,000 • Gross Profit ₹31,10,000 • Net Profit Est. ₹18,40,000</p>
+          <svg class='line-chart' viewBox='0 0 640 250'>
+            <path d='${linePath(monthlyRev,640,250)}' fill='none' stroke='#be7f94' stroke-width='4'/>
+            <path d='${linePath(exp,640,250)}' fill='none' stroke='#cab7bf' stroke-width='3'/>
+          </svg>
+          <div class='row small'><span class='badge'>Discounts: ₹3,90,000</span><span class='badge'>Refunds: ₹6,398</span><span class='badge'>Tax Placeholder: ₹5,62,000</span></div>
+        </div>
+        <div class='card'>
+          <h3>Channel & Profitability</h3>
+          ${chartBars(['Web','IG','Store','Stylist','Mkt'], [56,18,14,8,4])}
+          <table style='margin-top:26px'><thead><tr><th>Category</th><th>Profitability</th><th>SKU Top Margin</th></tr></thead>
+            <tbody><tr><td>Festive Wear</td><td>63%</td><td>LSS-FW-502</td></tr><tr><td>Dresses</td><td>58%</td><td>LSS-DR-101</td></tr><tr><td>Tops</td><td>55%</td><td>LSS-TP-118</td></tr></tbody>
+          </table>
+        </div>
+      </section>`;
+    }
+
+    function renderAnalytics() {
+      el('#app').innerHTML = `
+      <section class='grid two'>
+        <div class='card'>
+          <h3>Analytics Insights</h3>
+          ${chartBars(['XS','S','M','L','XL'], [8,28,34,21,9])}
+          <p class='muted'>Sales by size. Peak shopping hours: 8PM-11PM. Cart abandonment: 31% (high on shipping step).</p>
+          <div class='row'><span class='badge ok'>Top product: Gold Thread Festive Suit</span><span class='badge bad'>Underperforming: Noor Occasion Saree Set</span></div>
+        </div>
+        <div class='card'>
+          <h3>Customer Segments</h3>
+          ${chartBars(['Loyal','New','At-risk','High-value','Discount'], [30,18,14,24,14])}
+          <p class='muted'>Retention: 62% • Repeat purchase rate: 64% • Return reasons: size fit (42%), fabric expectation (28%).</p>
+          <p class='muted'>Geographic placeholder: Mumbai, Delhi NCR, Bengaluru, Pune driving 72% of revenue.</p>
+        </div>
+      </section>
+      <section class='card'>
+        <h3>Top & Underperforming Products</h3>
+        <table><thead><tr><th>Product</th><th>Sales</th><th>Returns</th><th>Collection</th><th>Action</th></tr></thead><tbody>
+          <tr><td>Gold Thread Festive Suit</td><td>412 units</td><td>2.1%</td><td>Festive Royale</td><td>Promote</td></tr>
+          <tr><td>Ivory Bloom Dress</td><td>358 units</td><td>3.8%</td><td>Spring Bloom</td><td>Reorder</td></tr>
+          <tr><td>Noor Occasion Saree Set</td><td>49 units</td><td>5.6%</td><td>Wedding Luxe</td><td>Review Pricing</td></tr>
+        </tbody></table>
+      </section>`;
+    }
+
+    function forecastNumbers() {
+      const base30 = 1860;
+      const factor = 1 + state.forecast.discount/100*0.4 + state.forecast.stockBoost/100*0.25 + state.forecast.promo/100*0.3 + state.forecast.festive/100*0.5;
+      const d30 = Math.round(base30*factor);
+      return { d30, d60: Math.round(d30*1.88), d90: Math.round(d30*2.82) };
+    }
+
+    function renderForecasting() {
+      const f = forecastNumbers();
+      const range = (v)=>`${Math.round(v*0.91)} - ${Math.round(v*1.08)}`;
+      el('#app').innerHTML = `
+      <section class='card'>
+        <h3>Forecasting Studio</h3>
+        <div class='grid two'>
+          <div>
+            <div class='field'><label>Discount %</label><input id='fc-discount' type='range' min='0' max='40' value='${state.forecast.discount}' /></div>
+            <div class='field'><label>Stock Increase %</label><input id='fc-stock' type='range' min='0' max='50' value='${state.forecast.stockBoost}' /></div>
+            <div class='field'><label>Promotion Campaign Strength</label><input id='fc-promo' type='range' min='0' max='100' value='${state.forecast.promo}' /></div>
+            <div class='field'><label>Festive Demand Spike %</label><input id='fc-festive' type='range' min='0' max='80' value='${state.forecast.festive}' /></div>
+          </div>
+          <div>
+            <div class='grid kpis'>
+              <div class='card'><h4>30 Day Forecast</h4><div class='price'>${f.d30} units</div><div class='muted small'>Range ${range(f.d30)}</div></div>
+              <div class='card'><h4>60 Day Forecast</h4><div class='price'>${f.d60} units</div><div class='muted small'>Range ${range(f.d60)}</div></div>
+              <div class='card'><h4>90 Day Forecast</h4><div class='price'>${f.d90} units</div><div class='muted small'>Range ${range(f.d90)}</div></div>
+            </div>
+            <svg class='line-chart' viewBox='0 0 640 250'>
+              <path d='${linePath([420, 510, 550, 605, f.d30/3, f.d60/4, f.d90/5],640,250)}' fill='none' stroke='#b8778e' stroke-width='4' />
+              <path d='${linePath([380, 470, 500, 560, f.d30/3*0.9, f.d60/4*0.9, f.d90/5*0.9],640,250)}' fill='none' stroke='#ebcfda' stroke-width='2' stroke-dasharray='8 5' />
+            </svg>
+          </div>
+        </div>
+        <div class='grid three'>
+          <div class='card'><h4>Action Needed</h4><p class='muted'>Increase reorder for LSS-CO-324 and LSS-EW-411 within 10 days to avoid stockout risk.</p></div>
+          <div class='card'><h4>Best-seller Prediction</h4><p class='muted'>Gold Thread Festive Suit likely to lead with 14.2% category share.</p></div>
+          <div class='card'><h4>Promotion Impact</h4><p class='muted'>Current scenario suggests +${Math.round((f.d30-1860)/1860*100)}% incremental 30-day demand.</p></div>
+        </div>
+      </section>
+      <section class='card'>
+        <h3>Forecast Breakdown</h3>
+        <table><thead><tr><th>Dimension</th><th>Prediction</th><th>Stockout Risk</th><th>Reorder Suggestion</th></tr></thead><tbody>
+          <tr><td>Category: Festive Wear</td><td>+28%</td><td>High</td><td>+120 units</td></tr>
+          <tr><td>SKU: LSS-EW-411</td><td>+32%</td><td>High</td><td>+80 units</td></tr>
+          <tr><td>Size: M</td><td>+24%</td><td>Medium</td><td>+60 units</td></tr>
+          <tr><td>Color: Rose Gold</td><td>+37%</td><td>High</td><td>+45 units</td></tr>
+        </tbody></table>
+      </section>`;
+
+      [['discount','fc-discount'],['stockBoost','fc-stock'],['promo','fc-promo'],['festive','fc-festive']].forEach(([k,id])=>{
+        el('#'+id).oninput = (e)=>{ state.forecast[k]=Number(e.target.value); renderForecasting(); };
+      });
+    }
+
+    function openOrder(orderId) {
+      const o = orders.find(x=>x.id===orderId);
+      const c = customers.find(x=>x.id===o.customerId);
+      const steps = ['placed','packed','shipped','delivered','returned','refunded'];
+      el('#modalContent').innerHTML = `
+        <h2>Order ${o.id}</h2>
+        <p class='muted'>Customer: ${c.name} • Date: ${o.date} • Payment: ${o.payment} • Channel: ${o.channel}</p>
+        <div class='timeline'>${steps.map((s,idx)=>`<div class='timeline-item'><span class='badge ${steps.indexOf(o.status)>=idx?'ok':''}'>${s}</span></div>`).join('')}</div>
+        <p><b>Delivery notes:</b> Leave at doorstep if unavailable.</p>
+        <p><b>Invoice:</b> INV-${o.id} (placeholder)</p>
+        <p><b>Refund tracking:</b> ${o.refund?formatINR(o.refund):'None'}</p>
+        <div class='row'><button class='btn' onclick="changeOrderStatus('${o.id}')">Change Status</button><button class='btn' onclick='closeModal()'>Close</button></div>`;
+      el('#modal').style.display='flex';
+    }
+
+    function openCustomer(id) {
+      const c = customers.find(x=>x.id===id);
+      el('#modalContent').innerHTML = `<h2>${c.name}</h2>
+      <p class='muted'>Segment: ${c.segment} • LTV ${formatINR(c.ltv)} • Avg spend ${formatINR(c.avgSpend)} • Purchase frequency ${c.frequency}</p>
+      <p>Preferred sizes/colors: ${c.sizes} • ${c.colors}</p>
+      <h4>Journey Timeline</h4><div class='timeline'>${c.journey.map(j=>`<div class='timeline-item'>${j}</div>`).join('')}</div>
+      <div class='field'><textarea id='cust-note'>${c.notes}</textarea></div>
+      <button class='btn' onclick='saveCustomerNote(${c.id})'>Save Notes</button> <button class='btn' onclick='closeModal()'>Close</button>`;
+      el('#modal').style.display='flex';
+    }
+
+    function renderCRM() {
+      el('#app').innerHTML = `
+      <section class='card'>
+        <h3>Customer Management / CRM</h3>
+        <table><thead><tr><th>Customer</th><th>Segment</th><th>LTV</th><th>Avg Spend</th><th>Favorite</th><th>Returns</th><th>Actions</th></tr></thead><tbody>
+          ${customers.map(c=>`<tr><td>${c.name}</td><td>${c.segment}</td><td>${formatINR(c.ltv)}</td><td>${formatINR(c.avgSpend)}</td><td>${c.favorite}</td><td>${c.returns}</td><td><button class='btn' onclick='openCustomer(${c.id})'>Open Profile</button></td></tr>`).join('')}
+        </tbody></table>
+      </section>`;
+    }
+
+    function renderApp() {
+      renderNav();
+      if (state.view==='shop') return renderShop();
+      if (state.view==='my-account') return renderMyAccount();
+      if (state.view==='orders') return renderOrders();
+      if (state.view==='wishlist') return renderWishlist();
+      if (state.view==='admin-dashboard') return renderAdminDashboard();
+      if (state.view==='inventory') return renderInventory();
+      if (state.view==='finance') return renderFinance();
+      if (state.view==='analytics') return renderAnalytics();
+      if (state.view==='forecasting') return renderForecasting();
+      renderShop();
+    }
+
+    function addToCart(id) { state.cart.push(id); alert('Added to cart.'); }
+    function buyNow(id) { state.cart.push(id); renderCart(); }
+    function reorder(orderId) { const o=orders.find(x=>x.id===orderId); state.cart.push(...o.items); alert('Items added for reorder.'); }
+    function toggleWishlist(id) { state.wishlist.includes(id) ? state.wishlist = state.wishlist.filter(x=>x!==id) : state.wishlist.push(id); renderApp(); }
+    function closeModal() { el('#modal').style.display='none'; }
+    function confirmOrder(total) { alert(`Order confirmed! Thank you for shopping Label Shia Singania. Total ${formatINR(total)}.`); state.cart=[]; closeModal(); renderApp(); }
+    function updateStock(id,val){ const p=products.find(x=>x.id===id); p.stock=Number(val); renderApp(); }
+    function updateProductStatus(id,val){ const p=products.find(x=>x.id===id); p.status=val; }
+    function toggleFeatured(id){ const p=products.find(x=>x.id===id); p.featured=!p.featured; renderApp(); }
+    function deleteProduct(id){ const i=products.findIndex(x=>x.id===id); if(i>=0) products.splice(i,1); renderApp(); }
+    function bulkFeature(){ products.forEach(p=>p.featured=true); renderApp(); }
+    function bulkDeactivate(){ products.forEach(p=>p.status='draft'); renderApp(); }
+    function changeOrderStatus(id){ const o=orders.find(x=>x.id===id); const seq=['placed','packed','shipped','delivered','returned','refunded']; o.status=seq[(seq.indexOf(o.status)+1)%seq.length]; openOrder(id); }
+    function saveCustomerNote(id){ const c=customers.find(x=>x.id===id); c.notes=el('#cust-note').value; alert('Customer note updated.'); }
+
+    function openAddProduct(){
+      el('#modalContent').innerHTML = `<h2>Add New Product</h2>
+      <div class='grid two'>
+        <div class='field'><input id='np-name' placeholder='Product Name'/></div>
+        <div class='field'><input id='np-category' placeholder='Category'/></div>
+        <div class='field'><input id='np-sku' placeholder='SKU'/></div>
+        <div class='field'><input id='np-price' type='number' placeholder='Selling Price'/></div>
+        <div class='field'><input id='np-cost' type='number' placeholder='Cost Price'/></div>
+        <div class='field'><input id='np-stock' type='number' placeholder='Stock Quantity'/></div>
+        <div class='field'><input id='np-fabric' placeholder='Fabric'/></div>
+        <div class='field'><input id='np-occasion' placeholder='Occasion'/></div>
+      </div>
+      <button class='btn' onclick='addProductFromForm()'>Add Product</button> <button class='btn' onclick='closeModal()'>Cancel</button>`;
+      el('#modal').style.display='flex';
+    }
+
+    function addProductFromForm(){
+      const nextId = Math.max(...products.map(p=>p.id))+1;
+      products.push({
+        id:nextId,
+        name:el('#np-name').value||'New Label Piece',
+        category:el('#np-category').value||'tops',
+        price:Number(el('#np-price').value)||1999,
+        cost:Number(el('#np-cost').value)||800,
+        sku:el('#np-sku').value||`LSS-NEW-${nextId}`,
+        sizes:['S','M','L'],colors:['Ivory'],fabric:el('#np-fabric').value||'Cotton',occasion:el('#np-occasion').value||'Casual Wear',
+        availability:'in-stock',stock:Number(el('#np-stock').value)||20,reorder:8,status:'active',tags:['new'],image:'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80',description:'Newly added product',season:'All Season',featured:false,bestseller:false,rating:4.2,style:'Modern'
+      });
+      closeModal(); renderAdminDashboard();
+    }
+
+    el('#modal').addEventListener('click', e => { if(e.target.id==='modal') closeModal(); });
+
+    renderApp();
+
+    // Extra Admin routes exposed through quick keyboard shortcuts for prototype walkthrough
+    window.addEventListener('keydown', e => {
+      if (e.key === 'i' && state.role==='admin') { state.view='inventory'; renderApp(); }
+      if (e.key === 'f' && state.role==='admin') { state.view='finance'; renderApp(); }
+      if (e.key === 'a' && state.role==='admin') { state.view='analytics'; renderApp(); }
+      if (e.key === 'c' && state.role==='admin') { renderCRM(); }
+    });
+  </script>
+</body>
+</html>
